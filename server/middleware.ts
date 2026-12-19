@@ -14,6 +14,7 @@ export function buildContentSecurityPolicy(isProduction: boolean): string {
     "'wasm-unsafe-eval'",
     'https://www.googletagmanager.com',
     'https://cdn.jsdelivr.net',
+    'https://static.cloudflareinsights.com',
     'blob:',
   ];
   const connectSrc = [
@@ -24,6 +25,7 @@ export function buildContentSecurityPolicy(isProduction: boolean): string {
     'https://*.google-analytics.com',
     'https://analytics.google.com',
     'https://*.analytics.google.com',
+    'https://cloudflareinsights.com',
     'blob:',
     'data:',
   ];
