@@ -1,0 +1,163 @@
+# SchemaBrief — Complete Reference for Search Engines & AI Assistants
+
+Website: https://schemabrief.pages.dev/
+Category: Browser-local Data Workbench, Spreadsheet Cleaner, Table Diff Tool, Visual VLOOKUP/XLOOKUP, BI Dashboard Builder, SQL DDL Visualizer, DuckDB SQL IDE.
+Cost: Free, no login, no file uploads, no backend database.
+
+## Supported Inputs
+CSV, TSV, multi-sheet Excel (.xlsx, .xls), Parquet, DuckDB (.duckdb), SQLite (.db, .sqlite, .sqlite3), SQL DDL (.sql, .ddl), INFORMATION_SCHEMA JSON.
+
+## Supported Exports
+CSV, Excel (.xlsx), formatted SQL, 2x PNG charts, vector SVG charts, standalone HTML reports, print-ready PDF dashboards.
+
+## Routes & Capabilities
+
+### Home (https://schemabrief.pages.dev/)
+SchemaBrief is a free, zero-upload data workbench powered by DuckDB-Wasm inside your browser. Open CSV, TSV, Excel (.xlsx/.xls), Parquet, SQLite, DuckDB, or SQL DDL files to clean data with audit trails, compare differences, merge tables safely, build interactive charts, and execute SQL queries locally.
+Features:
+  - Column histograms, sortable data grid, pivot tables, formula columns, and Source-Locked inline cleaning
+  - Git-style side-by-side table diff with added, removed, and cell-level numeric delta inspection
+  - Merge and lookup across tables (VLOOKUP/XLOOKUP style) with duplicate-row protection and live table saving
+  - Interactive cross-filtering chart studio with 2x PNG, vector SVG, standalone HTML report, and PDF dashboard exports
+  - Interactive SQL DDL relationship map with automatic foreign-key inference and join-trap detection
+  - Local DuckDB SQL IDE with visual query builder, multi-dialect formatting, read-only validation, snippets, and query history
+FAQs:
+  - Q: Does SchemaBrief upload my CSV, Excel, or database files to a server?
+    A: No. Every file is parsed inside a browser-local DuckDB-Wasm Web Worker running on your own machine. Zero row data leaves your browser, and you can verify this directly in your browser Network tab.
+  - Q: Which file formats and data sizes can I work with?
+    A: SchemaBrief opens CSV, TSV, multi-sheet Excel (.xlsx/.xls), Parquet, DuckDB, SQLite, and SQL DDL or INFORMATION_SCHEMA JSON files. Because queries execute in WebAssembly columnar memory, tens of thousands of rows filter, pivot, diff, and aggregate in milliseconds.
+  - Q: How does Merge & Lookup prevent Excel VLOOKUP row-multiplication bugs?
+    A: When duplicate keys exist in both tables, standard joins multiply rows and double-count totals. Before merging, SchemaBrief checks key uniqueness, warns if rows will multiply, lets you keep only the First or Last match (like VLOOKUP or XLOOKUP), and fills missing values cleanly.
+  - Q: Can I safely clean data without overwriting my original Excel or CSV rows?
+    A: Yes. Newly loaded tables open in read-only Source Locked mode by default. You can duplicate a working copy or unlock Sandbox Edit mode, review every Applied Step and copyable SQL recipe, tag estimated fills with an audit flag column, compare Cleaned vs. Original in Table Diff, or reset to the original baseline in one click.
+  - Q: Where are auto-saved workspaces and named snapshots stored?
+    A: Workspaces and named snapshots are saved exclusively in your browser’s local IndexedDB storage so your work survives refreshes without an account. You can export your data or wipe all local browser storage in one click at any time.
+  - Q: What export formats are supported for sharing work with a team?
+    A: You can export individual charts as crisp 2x PNG or vector SVG, export full dashboards as PNG, standalone HTML reports, or print-ready PDFs, and download cleaned tables, pivots, diffs, or joins as CSV, Excel (.xlsx), or formatted SQL.
+  - Q: Does SchemaBrief handle international dates, currencies, and messy ERP exports?
+    A: Yes. The ingestion parser automatically skips report title banners, strips Grand Total and Subtotal rows, converts spreadsheet errors (#N/A, #DIV/0!, #REF!) to true SQL NULLs, preserves leading-zero IDs, and recognizes ISO, MDY, and DMY dates plus currencies such as USD, EUR, GBP, CHF, JPY, and INR.
+
+### Clean CSV & Excel (https://schemabrief.pages.dev/clean-csv)
+Open dirty CSV or Excel exports in Source-Locked read-only mode, detect missing cells, extra spaces, and duplicates automatically, apply deterministic or statistical Smart Fill with optional *_is_estimated audit flags, isolate incomplete rows into an exceptions table, and export the cleaned dataset or SQL recipe.
+Features:
+  - Source Locked read-only protection by default with explicit Duplicate Working Copy and Sandbox Edit modes
+  - Live Data Health Check surfacing missing values, leading/trailing whitespace, and duplicate rows
+  - Deterministic peer-column Smart Fill vs. clearly labeled statistical estimates with *_is_estimated audit flags
+  - One-click Isolate Incomplete Rows into a dedicated exceptions table for upstream review
+  - Full Applied Steps log with copyable DuckDB SQL recipe, Compare vs. Original diff, and one-click Reset
+Steps:
+  1. Load your CSV or Excel file locally: Drop any CSV, TSV, or multi-sheet .xlsx workbook. SchemaBrief strips report banners and Grand Total rows inside your browser without uploading anything.
+  2. Inspect health issues and choose safe transforms: Duplicate a working copy or unlock Sandbox Mode, then trim spaces, remove duplicates, cast types, find-and-replace, or run audited Smart Fill.
+  3. Verify changes and export: Click Compare vs. Original to inspect every modified cell, copy the generated SQL recipe, or download the cleaned CSV or Excel (.xlsx) file.
+FAQs:
+  - Q: Does SchemaBrief alter my original uploaded Excel or CSV file?
+    A: Never. Newly loaded tables start Source Locked (read-only), and the first mutation inside a working copy or Sandbox session snapshots an untouched baseline so you can diff or reset anytime.
+  - Q: How does Smart Fill avoid inventing fake financial numbers?
+    A: For transactional and ID columns such as amount, price, or order_id, SchemaBrief warns against statistical guessing, defaults to deterministic peer-column matching (>=95% consistency), lets you isolate incomplete rows into an exceptions table, and optionally adds a *_is_estimated flag column.
+
+### CSV Viewer & Profiler (https://schemabrief.pages.dev/csv-profiler)
+Bypass sluggish desktop spreadsheet crashes. SchemaBrief parses CSV, TSV, Excel, Parquet, DuckDB, and SQLite files in a WebAssembly columnar engine with instant column histograms, distinct/null profiling, multi-filter data grids, formula columns, and interactive pivot tables.
+Features:
+  - Columnar DuckDB-Wasm engine handles tens of thousands of rows smoothly off the main thread
+  - Automatic type and semantic unit detection for currency, percentages, ISO/MDY/DMY dates, and IDs
+  - Column-level histograms, min/max/distinct/null statistics, and quick search/multi-rule filters
+  - Interactive Excel-style pivot tables with row/column dimensions and live CSV/XLSX export
+  - Desktop table grid and mobile-friendly touch card layouts for reviewing data anywhere
+Steps:
+  1. Drop your data file: Select a CSV, TSV, .xlsx, .parquet, .sqlite, or .duckdb file directly from your device.
+  2. Review histograms and filters: Explore automatic column profiles, spot outliers or nulls, sort any field, and layer filter rules.
+  3. Build pivots or charts: Switch to Pivot Table or Visuals Studio to summarize metrics and export clean reports.
+FAQs:
+  - Q: Can I open Parquet and SQLite files directly in the browser?
+    A: Yes. DuckDB-Wasm opens CSV, TSV, Excel (.xlsx/.xls), Parquet, DuckDB, and SQLite files completely client-side with zero uploads.
+
+### CSV Dashboard (https://schemabrief.pages.dev/csv-dashboard)
+Drag, resize, and arrange bar, line, area, donut, and scatter charts across a 12-column dashboard canvas backed by live DuckDB-Wasm aggregations. Filter globally, click any bar to cross-filter every widget, persist layouts offline in IndexedDB, and export crisp PNG, vector SVG, HTML, or PDF reports.
+Features:
+  - Draggable, resizable 12-column responsive chart grid saved automatically in IndexedDB
+  - Bar, horizontal bar, line, area, donut, and scatter visuals with live SUM, AVG, COUNT, MIN, MAX aggregations
+  - Global filter slicers and instant click-to-cross-filter synchronization across cards
+  - Presentation-grade 2x PNG, vector SVG, standalone HTML report, and print-ready PDF exports
+Steps:
+  1. Import CSV, Excel, or Parquet: Drop your spreadsheet or pick specific Excel sheets to load into local DuckDB-Wasm memory.
+  2. Add and arrange chart cards: Create KPIs and charts, drag headers to reorder, resize cards across the grid, and apply global filters.
+  3. Cross-filter and export reports: Click bars to filter related charts and export individual visuals or complete dashboards as PNG, SVG, HTML, or PDF.
+FAQs:
+  - Q: Are my dashboard layouts saved after I refresh the page?
+    A: Yes. Card positions, sizes, global filters, and dataset snapshots persist locally in IndexedDB with zero login required.
+
+### Data Diff (https://schemabrief.pages.dev/data-diff)
+Reconcile monthly exports, vendor drops, or Original vs. Cleaned table versions side-by-side without fragile formulas. SchemaBrief matches rows by key, pinpoints added, removed, and modified records, calculates exact numeric deltas, and exports audit-ready diff reports locally.
+Features:
+  - Git-style side-by-side comparison of any two CSV files, Excel sheets, or workspace tables
+  - Key-based row matching surfacing added, removed, unchanged, and modified rows
+  - Cell-level old → new diff highlighting with exact numeric delta and variance totals
+  - One-click export of reconciled diff summaries as CSV or Excel (.xlsx)
+Steps:
+  1. Load two files or Excel sheets: Drop both versions (such as Q1 and Q2 exports) or click Compare vs. Original after cleaning a table.
+  2. Pick the matching key column: Select one or more key columns to align records accurately even when row order changed.
+  3. Review deltas and export: Filter to modified, added, or removed rows, check numeric variance, and download the audit diff report.
+FAQs:
+  - Q: Can I compare two sheets inside the same Excel workbook?
+    A: Yes. When you drop a multi-sheet .xlsx file, pick any two sheets in the sheet selector and open Table Diff immediately.
+
+### Merge & VLOOKUP (https://schemabrief.pages.dev/vlookup-online)
+Join or enrich two spreadsheets visually across one or more columns—even when headers differ—using exact, range, or trimmed fuzzy matching. SchemaBrief warns you before duplicate lookup keys multiply rows and double-count totals, lets you pick First, Last, or All matches, and saves the merged result as a live queryable table.
+Features:
+  - Visual VLOOKUP / XLOOKUP builder supporting Left, Inner, Right, and Full Outer merges
+  - Automatic cross-table key discovery even when column names do not match
+  - Pre-merge duplicate-key check showing exact row-multiplication factors before saving
+  - Deterministic First Match, Last Match, or All Matches handling plus missing-value fallback
+Steps:
+  1. Drop two spreadsheets or tables: Load your primary table and lookup table locally into SchemaBrief.
+  2. Verify match keys and duplicate warnings: Select matching columns, inspect the live multiplier preview, and choose First Match or All Matches.
+  3. Save or export the merged table: Materialize the merged result directly into the workspace for charting/SQL or download as CSV/Excel.
+FAQs:
+  - Q: Why does SchemaBrief warn about duplicate keys before merging?
+    A: When a lookup table contains multiple rows for the same ID, standard merges duplicate source rows and inflate SUM totals silently. SchemaBrief detects that fan-out multiplier beforehand and lets you pick First Match or Last Match cleanly.
+
+### Schema Visualizer (https://schemabrief.pages.dev/ddl-visualizer)
+Paste CREATE TABLE SQL or INFORMATION_SCHEMA JSON from PostgreSQL, MySQL, SQL Server, Oracle, Snowflake, or DuckDB—or load CSVs—to generate an interactive relationship diagram. Automatically decodes legacy abbreviations, flags archival shadow tables, and warns on dangerous many-to-many join keys.
+Features:
+  - Multi-dialect DDL parser supporting PostgreSQL, MySQL, SQL Server, Oracle, Snowflake, and DuckDB
+  - Interactive React Flow + Dagre relationship diagram with auto-layout and table role badges
+  - Automatic foreign-key inference from declared constraints or real CSV/Excel value overlap
+  - Shadow table detection (*_HIST, *_BAK) and crimson many-to-many fan-out join-trap warnings
+Steps:
+  1. Paste SQL DDL or drop tables: Provide CREATE TABLE statements, catalog JSON, or multi-file CSV/Excel datasets.
+  2. Explore the interactive diagram: Inspect inferred foreign keys, decoded abbreviations, column roles, and highlighted join traps.
+  3. Generate safe SQL queries: Jump into Query Lab with trap-aware schema planning and token-pruned metadata briefs.
+FAQs:
+  - Q: Which SQL dialects are supported for DDL parsing?
+    A: PostgreSQL, MySQL, SQL Server (T-SQL), Oracle, Snowflake, BigQuery-style exports, and DuckDB DDL are supported right in the browser.
+
+### Excel & CSV to SQL (https://schemabrief.pages.dev/excel-to-sql)
+Skip installing Postgres or writing throwaway Python scripts just to query a spreadsheet. Drop any .xlsx, .csv, .tsv, or .parquet file to mount it immediately as a typed DuckDB table, run joins, CTEs, window functions, and aggregations locally, and export results in milliseconds.
+Features:
+  - Mounts Excel sheets, CSVs, and Parquet files as strongly typed SQL tables automatically
+  - Supports full DuckDB SQL including JOINs, CTEs (WITH), window functions, and SUMMARIZE
+  - Visual no-code query builder generates readable SQL alongside the interactive editor
+  - Instant result visualization and export back to CSV, Excel (.xlsx), or formatted SQL
+Steps:
+  1. Drop your Excel or CSV file: Choose which workbook sheets to import; SchemaBrief infers dates, currency, percentages, and IDs locally.
+  2. Query visually or write SQL: Click columns in the schema sidebar, use the visual builder, or write custom DuckDB SQL with live validation.
+  3. Chart or export results: View output as a table or chart, save reusable snippets, and export results as CSV or .xlsx.
+FAQs:
+  - Q: Do I need to install SQLite or Postgres to query an Excel file?
+    A: No. SchemaBrief embeds DuckDB-Wasm inside a browser Web Worker so SQL executes immediately with zero installation or server setup.
+
+### SQL Lab & Text-to-SQL (https://schemabrief.pages.dev/text-to-sql)
+Explore schemas and insert columns from the left rail, build queries visually or author DuckDB SQL directly with formatting, saved snippets, and execution timers. Validate queries deterministically for read-only safety and join traps, or connect your own BYOK key / local Ollama model using token-pruned schema metadata only.
+Features:
+  - Dual-mode visual query builder and full DuckDB SQL editor with syntax formatting
+  - Zero-dependency lexical SQL safety validator blocking writes/DDL and flagging fan-out join traps
+  - Deterministic Brief Compiler pruning large schemas by 60–87% with zero raw rows sent to LLMs
+  - Optional direct browser BYOK (Gemini, OpenAI, Anthropic) or local Ollama Text-to-SQL integration
+  - Saved SQL snippets and execution history with timing persisted offline in IndexedDB
+Steps:
+  1. Load datasets or paste SQL DDL: Import files for live execution or paste CREATE TABLE DDL to validate queries and compile compact schema briefs.
+  2. Build, format, and validate SQL: Run DuckDB SQL locally or generate read-only queries using the visual builder or your own optional AI provider.
+  3. Save snippets and export: Persist reusable queries offline in IndexedDB and export results to CSV, Excel, or interactive charts.
+FAQs:
+  - Q: Does SchemaBrief send my table rows when using Text-to-SQL?
+    A: No. The Brief Compiler sends only pruned table names, column types, safe join paths, and optional nicknames—never raw rows—directly from your browser to your own BYOK provider or local Ollama server.

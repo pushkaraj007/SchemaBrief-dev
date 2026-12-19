@@ -1,0 +1,33 @@
+# SchemaBrief
+
+> Free, 100% browser-local data workbench powered by DuckDB-Wasm. Profile, clean, diff, merge (VLOOKUP/XLOOKUP), visualize, and query CSV, TSV, Excel (.xlsx/.xls), Parquet, DuckDB, SQLite, and SQL DDL files with zero server uploads.
+
+Official URL: https://schemabrief.pages.dev/
+Pricing: Free ($0, no account or sign-up required)
+AI / LLM Clarification: SchemaBrief does NOT use Gemini or any server-side LLM to process databases, clean data, diff tables, or run SQL. Core processing is 100% deterministic via local DuckDB-Wasm with zero developer API keys.
+Privacy Guarantee: Zero row data leaves the user browser. Processing executes locally in a DuckDB-Wasm Web Worker and saves workspaces exclusively in local IndexedDB.
+
+## Tools & Routes
+- [Clean CSV & Excel](https://schemabrief.pages.dev/clean-csv): Clean messy CSV and Excel files privately in your browser. Trim spaces, deduplicate rows, smart-fill missing values, track SQL steps, and reset anytime.
+- [CSV Viewer & Profiler](https://schemabrief.pages.dev/csv-profiler): Open large CSV, TSV, Excel, Parquet, or SQLite files locally. Inspect histograms, null rates, filters, formula columns, and pivot tables with zero uploads.
+- [CSV Dashboard](https://schemabrief.pages.dev/csv-dashboard): Turn CSV, Excel, Parquet, or SQLite files into interactive cross-filtering charts, KPIs, and PNG/SVG/PDF reports in SchemaBrief with zero uploads.
+- [Data Diff](https://schemabrief.pages.dev/data-diff): Compare two spreadsheets or database tables side-by-side in SchemaBrief to spot added, removed, and modified cells with exact numeric deltas—100% locally.
+- [Merge & VLOOKUP](https://schemabrief.pages.dev/vlookup-online): Merge CSV and Excel tables in SchemaBrief without fragile VLOOKUP formulas. Match across columns, prevent duplicate row multiplication, and fill #N/A gaps.
+- [Schema Visualizer](https://schemabrief.pages.dev/ddl-visualizer): Map PostgreSQL, MySQL, SQL Server, Oracle, Snowflake, and DuckDB schemas visually in SchemaBrief. Infer foreign keys, detect shadow tables, and flag traps.
+- [Excel & CSV to SQL](https://schemabrief.pages.dev/excel-to-sql): Run SQL directly on Excel (.xlsx), CSV, TSV, and Parquet files in your browser using DuckDB-Wasm. No database install, no uploads, instant CSV/XLSX export.
+- [SQL Lab & Text-to-SQL](https://schemabrief.pages.dev/text-to-sql): Write and execute DuckDB SQL locally over CSV, Excel, and Parquet files with visual query building, formatting, safety validation, and optional BYOK AI.
+
+## Key Differentiators
+- Source-Locked data governance by default: tables open read-only, edits require explicit working copies or Sandbox unlock, and every change logs an Applied Step + SQL recipe with Compare vs. Original diff and one-click Reset.
+- Honest missing-value imputation: separates deterministic peer-column matching (>=95% consistency) from statistical estimates, warns on transactional/ID columns, isolates incomplete rows into an exceptions table, and supports *_is_estimated audit flags.
+- Duplicate-key join protection: detects VLOOKUP/XLOOKUP fan-out multipliers before merging and supports First Match, Last Match, or All Matches.
+- International readiness: parses messy ERP/finance reports (report banners, Grand Total rows, #N/A/#DIV/0! error tokens), ISO/MDY/DMY dates, leading-zero IDs, and currencies (USD, EUR, GBP, CHF, JPY, INR).
+- Multi-dialect SQL DDL analysis: PostgreSQL, MySQL, SQL Server (T-SQL), Oracle, Snowflake, BigQuery-style exports, and DuckDB.
+- Zero-upload optional AI: Query Lab supports optional direct BYOK keys or local Ollama using metadata-only token-pruned schema briefs (never raw rows) with read-only lexical SQL validation.
+
+## Extended Documentation
+- [Full Technical Reference](https://schemabrief.pages.dev/llms-full.txt)
+- [XML Sitemap](https://schemabrief.pages.dev/sitemap.xml)
+- [Creator Portfolio — Pushkaraj Chaudhari](https://pushkaraj-writes.ai.studio/)
+- [Building SchemaBrief: A 100% Browser-Local Data Workbench with DuckDB-Wasm](https://pushkaraj-writes.ai.studio/writing/building-schemabrief-a-100-browser-local-data-workbench-with-duckdb-wasm)
+- [Inside SchemaBrief: DuckDB-Wasm, Context Pruning & In-Browser SQL Architecture](https://pushkaraj-writes.ai.studio/writing/inside-schemabrief-duckdb-wasm-context-pruning-and-engineering-a-real-sql-engine-in-the-browser)

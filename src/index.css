@@ -1,0 +1,447 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Editorial IDE Palette — Warm Alabaster Light & Warm Slate Dark (60-30-10) */
+:root {
+  --bg: #FAFAF9;
+  --surface: #FFFFFF;
+  --surface-alt: #F4F4F2;
+  --fg: #18181B;
+  --muted: #57534E;
+  --border: #E7E5E4;
+  --border-strong: #D6D3D1;
+  --accent: #0F766E;
+  --accent-hover: #115E59;
+  --accent-text: #0F766E;
+  --accent-soft: #F0FDFA;
+  --accent-fg: #FFFFFF;
+  --code-bg: #F5F5F4;
+  --status-ok: #059669;
+  --status-warn: #B45309;
+  --status-danger: #BE123C;
+  /* Standardized UI motion tokens */
+  --ease-ui: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 140ms;
+  --dur-base: 190ms;
+  --dur-slow: 260ms;
+}
+
+.dark {
+  --bg: #111211;
+  --surface: #171918;
+  --surface-alt: #1F2220;
+  --fg: #F2F4F3;
+  --muted: #9CA39E;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --accent: #2DD4BF;
+  --accent-hover: #5EEAD4;
+  --accent-text: #5EEAD4;
+  --accent-soft: rgba(45, 212, 191, 0.12);
+  --accent-fg: #0B1211;
+  --code-bg: #141715;
+  --status-ok: #34D399;
+  --status-warn: #FBBF24;
+  --status-danger: #FB7185;
+}
+
+@layer base {
+  html {
+    overflow-x: clip;
+    overscroll-behavior-y: contain;
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  html.theme-transition body,
+  html.theme-transition header,
+  html.theme-transition main,
+  html.theme-transition footer,
+  html.theme-transition aside,
+  html.theme-transition section,
+  html.theme-transition input,
+  html.theme-transition select,
+  html.theme-transition textarea {
+    transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--accent) 18%, transparent);
+    color: var(--fg);
+  }
+
+  a,
+  button {
+    transition: color var(--dur-fast) var(--ease-ui),
+      border-color var(--dur-fast) var(--ease-ui),
+      background-color var(--dur-fast) var(--ease-ui),
+      opacity var(--dur-fast) var(--ease-ui),
+      box-shadow var(--dur-fast) var(--ease-ui),
+      transform var(--dur-fast) var(--ease-ui);
+  }
+
+  input,
+  select,
+  textarea {
+    transition: border-color var(--dur-fast) var(--ease-ui),
+      background-color var(--dur-fast) var(--ease-ui),
+      box-shadow var(--dur-fast) var(--ease-ui);
+  }
+
+  button:not(:disabled):active {
+    transform: scale(0.985);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Remove harsh browser black focus boxes on interactive Recharts SVG bar/slice clicks */
+.recharts-wrapper,
+.recharts-wrapper *,
+.recharts-surface,
+.recharts-surface *,
+.recharts-layer,
+.recharts-bar-rectangle,
+.recharts-sector {
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.recharts-wrapper:focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* Compositor-only GPU transitions (transform + opacity only, <= 200ms) */
+@keyframes pageFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes modalBackdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes drawerInRight {
+  from {
+    opacity: 0;
+    transform: translate3d(20px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes drawerInLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-20px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes sheetUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes skeletonShimmer {
+  0% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes menuPop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -4px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes tabIndicatorIn {
+  from {
+    opacity: 0.4;
+    transform: scaleX(0.35);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes viewSwitch {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.page-fade {
+  animation: pageFade var(--dur-fast) var(--ease-ui);
+}
+
+.panel-enter {
+  animation: panelEnter var(--dur-base) var(--ease-ui) both;
+}
+
+.view-switch {
+  animation: viewSwitch var(--dur-base) var(--ease-ui) both;
+}
+
+.menu-pop {
+  animation: menuPop var(--dur-fast) var(--ease-ui) both;
+}
+
+.responsive-menu {
+  animation: sheetUp var(--dur-base) var(--ease-ui) both;
+}
+
+@media (min-width: 640px) {
+  .responsive-menu {
+    transform-origin: top right;
+    animation: menuPop var(--dur-fast) var(--ease-ui) both;
+  }
+}
+
+.tab-indicator {
+  transform-origin: center;
+  animation: tabIndicatorIn var(--dur-base) var(--ease-ui) both;
+}
+
+.modal-backdrop {
+  animation: modalBackdrop var(--dur-fast) ease-out both;
+}
+
+.modal-pop {
+  animation: modalPop var(--dur-base) var(--ease-ui) both;
+}
+
+.drawer-in-right {
+  animation: drawerInRight var(--dur-base) var(--ease-ui) both;
+}
+
+.drawer-in-left {
+  animation: drawerInLeft var(--dur-base) var(--ease-ui) both;
+}
+
+.sheet-up {
+  animation: sheetUp var(--dur-base) var(--ease-ui) both;
+}
+
+.toast-in {
+  animation: toastIn var(--dur-base) var(--ease-ui) both;
+}
+
+/* Smooth pure-CSS collapsible container (zero layout jump) */
+.collapse-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows var(--dur-slow) var(--ease-ui),
+    opacity var(--dur-base) var(--ease-ui);
+}
+
+.collapse-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.collapse-grid > .collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.interactive-card {
+  transition: border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.interactive-card:hover {
+  border-color: var(--border-strong);
+  transform: translate3d(0, -1px, 0);
+}
+
+.skeleton-shimmer {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  animation: skeletonShimmer 1.3s ease-in-out infinite;
+}
+
+/* Native <details> FAQ chevron rotation */
+details[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+.faq-chevron {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  html,
+  body,
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  .collapse-grid,
+  .interactive-card,
+  .faq-chevron {
+    transition: none;
+  }
+  button:not(:disabled):active,
+  .interactive-card:hover {
+    transform: none;
+  }
+  .page-fade,
+  .panel-enter,
+  .view-switch,
+  .menu-pop,
+  .responsive-menu,
+  .tab-indicator,
+  .modal-backdrop,
+  .modal-pop,
+  .drawer-in-right,
+  .drawer-in-left,
+  .sheet-up,
+  .toast-in,
+  .skeleton-shimmer {
+    animation: none;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 999px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--muted);
+}
+
+/* Safe area helper for mobile bottom bar */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}

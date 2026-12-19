@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build & runtime outputs
+build/
+dist/
+coverage/
+server.js
+*.tsbuildinfo
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Environment variables (keep .env.example committed)
+.env*
+!.env.example
+
+# Editor & AI Studio session artifacts / chat screenshots
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.aistudio/
+public/assets/aistudio/

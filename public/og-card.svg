@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#111211" />
+  <g opacity="0.45" stroke="#242826" stroke-width="1">
+    <path d="M0 90H1200M0 180H1200M0 270H1200M0 360H1200M0 450H1200M0 540H1200" />
+    <path d="M120 0V630M240 0V630M360 0V630M480 0V630M600 0V630M720 0V630M840 0V630M960 0V630M1080 0V630" />
+  </g>
+  <rect x="64" y="64" width="1072" height="502" rx="20" fill="#171918" stroke="#2A2F2C" stroke-width="1.5" />
+
+  <!-- Brand Mark -->
+  <g transform="translate(116, 120)">
+    <rect width="60" height="60" rx="14" fill="#0F766E" />
+    <rect x="12" y="13" width="36" height="9" rx="3" fill="#FFFFFF" />
+    <rect x="12" y="26.5" width="14.5" height="20.5" rx="3" fill="#FFFFFF" fill-opacity="0.92" />
+    <rect x="31" y="26.5" width="17" height="8" rx="2.5" fill="#FFFFFF" fill-opacity="0.68" />
+    <rect x="31" y="39" width="17" height="8" rx="2.5" fill="#FFFFFF" fill-opacity="0.96" />
+  </g>
+
+  <text x="196" y="164" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="44" font-weight="700" letter-spacing="-0.03em" fill="#F2F4F3">SchemaBrief</text>
+  <text x="116" y="248" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="46" font-weight="700" letter-spacing="-0.03em" fill="#F2F4F3">Private In-Browser Data &amp; SQL Studio</text>
+  <text x="116" y="306" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" font-weight="400" fill="#9CA39E">Profile CSV &amp; Excel files, run Git-style diffs, blend tables without VLOOKUP,</text>
+  <text x="116" y="340" font-family="Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="24" font-weight="400" fill="#9CA39E">build cross-filtering charts, and query with DuckDB-Wasm — zero uploads.</text>
+
+  <line x1="116" y1="398" x2="1084" y2="398" stroke="#2A2F2C" stroke-width="1.5" />
+
+  <!-- Architectural Spec Strip -->
+  <text x="116" y="446" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="600" fill="#2DD4BF">0 BYTES UPLOADED</text>
+  <text x="116" y="476" font-family="Plus Jakarta Sans, sans-serif" font-size="17" fill="#9CA39E">100% browser-local WebAssembly</text>
+
+  <text x="456" y="446" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="600" fill="#F2F4F3">MIT OPEN SOURCE</text>
+  <text x="456" y="476" font-family="Plus Jakarta Sans, sans-serif" font-size="17" fill="#9CA39E">github.com/pushkaraj007/schemabrief</text>
+
+  <text x="846" y="446" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="600" fill="#F2F4F3">DUCKDB-WASM</text>
+  <text x="846" y="476" font-family="Plus Jakarta Sans, sans-serif" font-size="17" fill="#9CA39E">CSV, Excel, Parquet, SQLite</text>
+</svg>

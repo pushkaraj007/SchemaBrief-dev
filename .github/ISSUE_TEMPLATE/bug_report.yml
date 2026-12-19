@@ -1,0 +1,44 @@
+name: Bug report
+description: Report a bug or unexpected behavior in SchemaBrief
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please **do not** attach confidential spreadsheets or sensitive customer rows. Use minimal synthetic examples if needed.
+  - type: dropdown
+    id: studio
+    attributes:
+      label: Affected area
+      options:
+        - Explore & Cleaning
+        - Visuals Studio
+        - Compare Diff
+        - Mix & Match / Schema Map
+        - Query Lab (SQL)
+        - File Loading / Parsing
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue and any error message shown.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Drop a sample CSV ...
+        3. Click ...
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser & OS
+      placeholder: Chrome 131 / macOS 15

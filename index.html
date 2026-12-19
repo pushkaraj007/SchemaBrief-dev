@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Opt-out-aware Google tag (anonymous route views only; zero file/row/SQL telemetry) -->
+    <script>
+      (function () {
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        var optedOut = false;
+        try {
+          optedOut = localStorage.getItem('schemabrief-analytics-opt-out') === '1';
+        } catch (e) {}
+        if (!optedOut) {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-MCB2R32R';
+          document.head.appendChild(s);
+          gtag('js', new Date());
+        }
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0F766E" />
+    <meta name="application-name" content="SchemaBrief" />
+    <meta name="apple-mobile-web-app-title" content="SchemaBrief" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <!--SEO_META_START-->
+    <title>SchemaBrief — Private In-Browser Data &amp; SQL Studio</title>
+    <meta
+      name="description"
+      content="Profile CSV &amp; Excel files, clean messy data, compare diffs, merge tables without VLOOKUP, build dashboards, and run DuckDB SQL privately in your browser."
+    />
+    <meta
+      name="keywords"
+      content="in-browser data tool, local CSV viewer, DuckDB-Wasm workbench, private Excel analyzer, browser SQL IDE, CSV diff tool, online VLOOKUP alternative, zero upload data cleaning"
+    />
+    <meta name="author" content="Pushkaraj Chaudhari" />
+    <link rel="author" href="https://pushkaraj-writes.ai.studio/" />
+    <meta name="rating" content="general" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta
+      name="googlebot"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta
+      name="bingbot"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="google-site-verification" content="SouSh1EsSnAEypGBpfFCluqk6nevQuibxX-oqX0bgJc" />
+    <link rel="canonical" href="https://schemabrief.pages.dev/" />
+    <link rel="alternate" hreflang="en" href="https://schemabrief.pages.dev/" />
+    <link rel="alternate" hreflang="x-default" href="https://schemabrief.pages.dev/" />
+    <link rel="alternate" type="text/plain" title="SchemaBrief LLM Summary" href="https://schemabrief.pages.dev/llms.txt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="SchemaBrief" />
+    <meta property="og:title" content="SchemaBrief — Private In-Browser Data &amp; SQL Studio" />
+    <meta
+      property="og:description"
+      content="Profile CSV &amp; Excel files, clean messy data, compare diffs, merge tables without VLOOKUP, build dashboards, and run DuckDB SQL privately in your browser."
+    />
+    <meta property="og:url" content="https://schemabrief.pages.dev/" />
+    <meta property="og:image" content="https://schemabrief.pages.dev/og-card.svg" />
+    <meta property="og:image:type" content="image/svg+xml" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="SchemaBrief — Private In-Browser Data &amp; SQL Studio" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SchemaBrief — Private In-Browser Data &amp; SQL Studio" />
+    <meta
+      name="twitter:description"
+      content="Profile CSV &amp; Excel files, clean messy data, compare diffs, merge tables without VLOOKUP, build dashboards, and run DuckDB SQL privately in your browser."
+    />
+    <meta name="twitter:image" content="https://schemabrief.pages.dev/og-card.svg" />
+    <meta name="twitter:image:alt" content="SchemaBrief — Private In-Browser Data &amp; SQL Studio" />
+    <!--SEO_META_END-->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('schemabrief-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved === 'dark' || (saved === 'system' && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', isDark ? '#111211' : '#0F766E');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <!--NOSCRIPT_START-->
+    <noscript>
+      <main style="max-width:780px;margin:48px auto;padding:0 24px;font-family:system-ui,sans-serif;line-height:1.6;">
+        <h1>Inspect, diff, and join real spreadsheets &amp; databases in seconds.</h1>
+        <p>
+          SchemaBrief is a browser-local data workbench powered by DuckDB-Wasm. Profile CSV, Excel,
+          Parquet, DuckDB, and SQLite files, clean messy data with audit trails, run Git-style table
+          diffs, merge tables safely without duplicate row multiplication, build cross-filtering
+          charts, and run SQL queries with zero file uploads.
+        </p>
+        <p>Please enable JavaScript and WebAssembly to launch the interactive SchemaBrief workspace.</p>
+      </main>
+    </noscript>
+    <!--NOSCRIPT_END-->
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

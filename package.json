@@ -1,0 +1,54 @@
+{
+  "name": "schemabrief",
+  "private": false,
+  "version": "0.1.0",
+  "description": "Private, 100% browser-local data workbench and DuckDB-Wasm SQL studio.",
+  "license": "MIT",
+  "author": "Pushkaraj Chaudhari (https://pushkaraj-writes.ai.studio/)",
+  "homepage": "https://schemabrief.pages.dev/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pushkaraj007/schemabrief.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pushkaraj007/schemabrief/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "start": "node server.ts",
+    "build": "vite build",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "lint": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@dagrejs/dagre": "^3.1.3",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.1",
+    "@xyflow/react": "^13.0.2",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "react-router-dom": "^7.18.5",
+    "recharts": "^3.11.0",
+    "sql-formatter": "^15.10.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0",
+    "vitest": "^5.1.1",
+    "xlsx": "^0.18.5"
+  }
+}
