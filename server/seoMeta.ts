@@ -13,6 +13,7 @@ export const CREATOR_ARTICLES: ReadonlyArray<{ title: string; url: string }> = [
   },
 ];
 export const DEFAULT_GOOGLE_SITE_VERIFICATION = 'ohbQYhGt_6k80gTKkxb_7GI4sLrIylqDg7_oeadQHf8';
+export const DEFAULT_BING_SITE_VERIFICATION = '42EAA914A5C5E1A15F79F905BFF129F7';
 
 export const ROBOTS_INDEX_DIRECTIVE =
   'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
@@ -766,6 +767,7 @@ export function buildSeoHeadMarkup(
     ...(safeVerification
       ? [`<meta name="google-site-verification" content="${escapeHtmlAttr(safeVerification)}" />`]
       : []),
+    `<meta name="msvalidate.01" content="${escapeHtmlAttr(DEFAULT_BING_SITE_VERIFICATION)}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:locale" content="en_US" />`,
     `<meta property="og:site_name" content="${BRAND_NAME}" />`,

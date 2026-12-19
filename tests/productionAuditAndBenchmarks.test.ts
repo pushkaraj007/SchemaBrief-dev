@@ -235,6 +235,9 @@ describe('SchemaBrief Production Audits, Security & Benchmarks', () => {
     expect(homeHtml).toContain(
       '<meta name="google-site-verification" content="ohbQYhGt_6k80gTKkxb_7GI4sLrIylqDg7_oeadQHf8" />',
     );
+    expect(homeHtml).toContain(
+      '<meta name="msvalidate.01" content="42EAA914A5C5E1A15F79F905BFF129F7" />',
+    );
     expect(homeHtml).toContain('"@type":"Organization"');
     expect(homeHtml).toContain('"@type":"WebSite"');
     expect(homeHtml).toContain('"@type":"WebApplication"');
