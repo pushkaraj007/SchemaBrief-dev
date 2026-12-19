@@ -205,8 +205,10 @@ describe('SchemaBrief Production Audits, Security & Benchmarks', () => {
       expect(rendered).toContain(`property="og:image" content="${origin}/og-card.png"`);
       expect(rendered).toContain(`name="twitter:card" content="summary_large_image"`);
       expect(rendered).toContain(`name="twitter:image" content="${origin}/og-card.png"`);
-      // Route-specific semantic noscript HTML for non-JS & AI crawlers
-      expect(rendered).toContain(`<h1>${route.h1.replace(/&/g, '&amp;')}</h1>`);
+      // Route-specific semantic HTML inside #root (outside <noscript>) for static SEO/GEO & AI crawlers
+      expect(route.h1.length, `H1 length for ${route.path}`).toBeLessThanOrEqual(150);
+      expect(rendered).toMatch(new RegExp(`<h1[^>]*>${route.h1.replace(/&/g, '&amp;').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</h1>`));
+      expect(rendered.split('<noscript>')[0]).toContain('<h1');
       expect(rendered).toContain('application/ld+json');
 
       const ldMatches = [

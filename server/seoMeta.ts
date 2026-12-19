@@ -796,7 +796,7 @@ export function buildSeoHeadMarkup(
   return lines.join('\n    ');
 }
 
-export function buildNoscriptMarkup(pathname: string, origin: string): string {
+export function buildSemanticBodyMarkup(pathname: string, origin: string): string {
   const spec = resolveRouteSeoSpec(pathname);
   const safeOrigin = origin.replace(/\/+$/, '');
   const featuresHtml = spec.features
@@ -825,10 +825,9 @@ export function buildNoscriptMarkup(pathname: string, origin: string): string {
           .join('\n')}\n          </ol>\n        </section>`
       : '';
 
-  return `<noscript>
-      <main style="max-width:780px;margin:48px auto;padding:0 24px;font-family:system-ui,sans-serif;line-height:1.6;">
-        <h1>${escapeHtmlAttr(spec.h1)}</h1>
-        <p>${escapeHtmlAttr(spec.summary)}</p>
+  return `<main style="max-width:1440px;margin:0 auto;padding:48px 24px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.6;">
+        <h1 style="font-size:clamp(32px,3.2vw,44px);font-weight:700;line-height:1.1;letter-spacing:-0.03em;margin:0 0 16px;">${escapeHtmlAttr(spec.h1)}</h1>
+        <p style="max-width:58ch;margin:0 0 24px;opacity:0.8;">${escapeHtmlAttr(spec.summary)}</p>
         <section>
           <h2>Key Capabilities</h2>
           <ul>
@@ -844,9 +843,12 @@ ${navLinksHtml}
           </ul>
         </nav>
         <p>Architecture deep dives by <a href="${CREATOR_URL}" rel="noopener">${CREATOR_NAME}</a>: ${CREATOR_ARTICLES.map((a) => `<a href="${escapeHtmlAttr(a.url)}" rel="noopener">${escapeHtmlAttr(a.title)}</a>`).join(' · ')}.</p>
-        <p>Please enable JavaScript and WebAssembly to launch the interactive SchemaBrief workspace.</p>
-      </main>
-    </noscript>`;
+        <noscript><p>Please enable JavaScript and WebAssembly to launch the interactive SchemaBrief workspace.</p></noscript>
+      </main>`;
+}
+
+export function buildNoscriptMarkup(pathname: string, origin: string): string {
+  return `<noscript>\n      ${buildSemanticBodyMarkup(pathname, origin)}\n    </noscript>`;
 }
 
 export function injectRouteSeoMeta(
@@ -856,7 +858,7 @@ export function injectRouteSeoMeta(
   googleSiteVerification?: string,
 ): string {
   const seoMarkup = buildSeoHeadMarkup(pathname, origin, googleSiteVerification);
-  const noscriptMarkup = buildNoscriptMarkup(pathname, origin);
+  const bodyMarkup = buildSemanticBodyMarkup(pathname, origin);
   let out = html;
 
   const blockRegex = /<!--SEO_META_START-->[\s\S]*?<!--SEO_META_END-->/;
@@ -869,12 +871,20 @@ export function injectRouteSeoMeta(
     out = out.replace('</head>', `    ${seoMarkup}\n  </head>`);
   }
 
-  const noscriptRegex = /<!--NOSCRIPT_START-->[\s\S]*?<!--NOSCRIPT_END-->/;
-  if (noscriptRegex.test(out)) {
+  const prerenderBodyRegex = /<!--PRERENDER_BODY_START-->[\s\S]*?<!--PRERENDER_BODY_END-->/;
+  if (prerenderBodyRegex.test(out)) {
     out = out.replace(
-      noscriptRegex,
-      `<!--NOSCRIPT_START-->\n    ${noscriptMarkup}\n    <!--NOSCRIPT_END-->`,
+      prerenderBodyRegex,
+      `<!--PRERENDER_BODY_START-->${bodyMarkup}<!--PRERENDER_BODY_END-->`,
     );
+  } else {
+    const noscriptRegex = /<!--NOSCRIPT_START-->[\s\S]*?<!--NOSCRIPT_END-->/;
+    if (noscriptRegex.test(out)) {
+      out = out.replace(
+        noscriptRegex,
+        `<!--NOSCRIPT_START-->\n    ${buildNoscriptMarkup(pathname, origin)}\n    <!--NOSCRIPT_END-->`,
+      );
+    }
   }
 
   return out;
