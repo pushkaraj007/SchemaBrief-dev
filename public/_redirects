@@ -1,0 +1,21 @@
+# Cloudflare Pages permanent 301 redirects for legacy & synonym SEO URLs
+# Kept in sync with LEGACY_REDIRECT_MAP in server/seoMeta.ts
+/text-to-sql-prompt-builder /text-to-sql 301
+/sql-validator /text-to-sql 301
+/sql-playground /text-to-sql 301
+/duckdb-online /text-to-sql 301
+/csv-cleaner /clean-csv 301
+/excel-cleaner /clean-csv 301
+/clean-excel /clean-csv 301
+/csv-viewer /csv-profiler 301
+/pivot-table-online /csv-profiler 301
+/merge-csv /vlookup-online 301
+/xlookup-online /vlookup-online 301
+/join-csv /vlookup-online 301
+/compare-csv /data-diff 301
+/diff-excel /data-diff 301
+/csv-compare /data-diff 301
+/xlsx-to-sql /excel-to-sql 301
+/csv-to-sql /excel-to-sql 301
+/schema-visualizer /ddl-visualizer 301
+/erd-generator /ddl-visualizer 301

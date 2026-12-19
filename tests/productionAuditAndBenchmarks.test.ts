@@ -202,9 +202,9 @@ describe('SchemaBrief Production Audits, Security & Benchmarks', () => {
       expect(rendered).toContain(`property="og:locale" content="en_US"`);
       expect(rendered).toContain(`property="og:title"`);
       expect(rendered).toContain(`property="og:url" content="${expectedCanonical}"`);
-      expect(rendered).toContain(`property="og:image" content="${origin}/og-card.svg"`);
+      expect(rendered).toContain(`property="og:image" content="${origin}/og-card.png"`);
       expect(rendered).toContain(`name="twitter:card" content="summary_large_image"`);
-      expect(rendered).toContain(`name="twitter:image" content="${origin}/og-card.svg"`);
+      expect(rendered).toContain(`name="twitter:image" content="${origin}/og-card.png"`);
       // Route-specific semantic noscript HTML for non-JS & AI crawlers
       expect(rendered).toContain(`<h1>${route.h1.replace(/&/g, '&amp;')}</h1>`);
       expect(rendered).toContain('application/ld+json');
@@ -274,10 +274,14 @@ describe('SchemaBrief Production Audits, Security & Benchmarks', () => {
     expect(manifest.name).toContain('SchemaBrief');
     expect(manifest.shortcuts.length).toBeGreaterThanOrEqual(4);
 
-    // Every legacy redirect points to a real public route
+    // Every legacy redirect points to a real public route and is mirrored in public/_redirects
     const publicPaths = new Set(PUBLIC_SEO_ROUTES.map((r) => r.path));
-    for (const target of Object.values(LEGACY_REDIRECT_MAP)) {
+    const cfRedirects = fs.readFileSync(path.resolve('public/_redirects'), 'utf-8');
+    for (const [source, target] of Object.entries(LEGACY_REDIRECT_MAP)) {
       expect(publicPaths.has(target), `Invalid redirect target: ${target}`).toBe(true);
+      expect(cfRedirects, `Missing Cloudflare Pages redirect for ${source}`).toContain(
+        `${source} ${target} 301`,
+      );
     }
 
     // Production/proxy origin resolver must never leak legacy autoblogger-writes or raw Cloud Run URLs
@@ -306,6 +310,7 @@ describe('SchemaBrief Production Audits, Security & Benchmarks', () => {
       'apple-touch-icon.png',
       'icon-192.png',
       'icon-512.png',
+      'og-card.png',
     ]);
     const publicEntries = (fs.readdirSync(path.resolve('public'), { recursive: true }) as string[]).filter(
       (f) => !f.replace(/\\/g, '/').startsWith('assets/aistudio'),

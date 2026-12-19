@@ -426,11 +426,12 @@ export function SchemaBriefPage({ initialTab = 'welcome' }: { initialTab?: Studi
     const publicOrigin =
       host.includes('autoblogger-writes') ||
       host.includes('ais-dev-') ||
-      host.endsWith('.run.app')
+      host.endsWith('.run.app') ||
+      host.endsWith('.schemabrief.pages.dev')
         ? 'https://schemabrief.pages.dev'
         : window.location.origin;
     const canonicalUrl = `${publicOrigin}${meta.path === '/' ? '/' : meta.path}`;
-    const ogImageUrl = `${publicOrigin}/og-card.svg`;
+    const ogImageUrl = `${publicOrigin}/og-card.png`;
     const setMeta = (selector: string, attr: string, value: string) => {
       const el = document.querySelector(selector);
       if (el) el.setAttribute(attr, value);

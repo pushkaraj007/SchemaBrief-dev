@@ -599,7 +599,7 @@ export function buildRouteJsonLd(
   canonicalUrl: string,
 ): Array<Record<string, unknown>> {
   const safeOrigin = origin.replace(/\/+$/, '');
-  const ogImageUrl = `${safeOrigin}/og-card.svg`;
+  const ogImageUrl = `${safeOrigin}/og-card.png`;
   const logoUrl = `${safeOrigin}/icon-512.png`;
   const entries: Array<Record<string, unknown>> = [];
 
@@ -741,7 +741,7 @@ export function buildSeoHeadMarkup(
   const spec = resolveRouteSeoSpec(pathname);
   const safeOrigin = origin.replace(/\/+$/, '');
   const canonicalUrl = `${safeOrigin}${spec.path === '/' ? '/' : spec.path}`;
-  const ogImageUrl = `${safeOrigin}/og-card.svg`;
+  const ogImageUrl = `${safeOrigin}/og-card.png`;
   const llmsUrl = `${safeOrigin}/llms.txt`;
   const safeTitle = escapeHtmlAttr(spec.title);
   const safeDesc = escapeHtmlAttr(spec.description);
@@ -773,7 +773,7 @@ export function buildSeoHeadMarkup(
     `<meta property="og:description" content="${safeDesc}" />`,
     `<meta property="og:url" content="${escapeHtmlAttr(canonicalUrl)}" />`,
     `<meta property="og:image" content="${escapeHtmlAttr(ogImageUrl)}" />`,
-    `<meta property="og:image:type" content="image/svg+xml" />`,
+    `<meta property="og:image:type" content="image/png" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
     `<meta property="og:image:alt" content="${safeTitle}" />`,
@@ -881,7 +881,7 @@ export function injectRouteSeoMeta(
 export function buildSitemapXml(origin: string): string {
   const safeOrigin = origin.replace(/\/+$/, '');
   const today = new Date().toISOString().slice(0, 10);
-  const ogImage = `${safeOrigin}/og-card.svg`;
+  const ogImage = `${safeOrigin}/og-card.png`;
 
   const urls = PUBLIC_SEO_ROUTES.map((r) => {
     const loc = `${safeOrigin}${r.path === '/' ? '/' : r.path}`;
