@@ -12,7 +12,7 @@ export const CREATOR_ARTICLES: ReadonlyArray<{ title: string; url: string }> = [
     url: 'https://pushkaraj-writes.ai.studio/writing/inside-schemabrief-duckdb-wasm-context-pruning-and-engineering-a-real-sql-engine-in-the-browser',
   },
 ];
-export const DEFAULT_GOOGLE_SITE_VERIFICATION = 'SouSh1EsSnAEypGBpfFCluqk6nevQuibxX-oqX0bgJc';
+export const DEFAULT_GOOGLE_SITE_VERIFICATION = 'ohbQYhGt_6k80gTKkxb_7GI4sLrIylqDg7_oeadQHf8';
 
 export const ROBOTS_INDEX_DIRECTIVE =
   'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';

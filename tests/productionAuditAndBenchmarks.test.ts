@@ -233,7 +233,7 @@ describe('SchemaBrief Production Audits, Security & Benchmarks', () => {
     // Root route must include Organization, WebSite, WebApplication, FAQPage & GSC tag
     const homeHtml = injectRouteSeoMeta(baseHtml, '/', origin);
     expect(homeHtml).toContain(
-      '<meta name="google-site-verification" content="SouSh1EsSnAEypGBpfFCluqk6nevQuibxX-oqX0bgJc" />',
+      '<meta name="google-site-verification" content="ohbQYhGt_6k80gTKkxb_7GI4sLrIylqDg7_oeadQHf8" />',
     );
     expect(homeHtml).toContain('"@type":"Organization"');
     expect(homeHtml).toContain('"@type":"WebSite"');
