@@ -4,7 +4,7 @@ date: "2026-12-06"
 series: "Building SchemaBrief (Part 2 of 2)"
 summary: "A technical deep dive into the decisions behind SchemaBrief—why DuckDB-Wasm beat SQLite and JS arrays, how cross-studio state and IndexedDB stay in sync, how the deterministic context compiler slashes LLM tokens without sending raw rows, and the subtle database bugs we hit along the way."
 tags: ["DuckDB-Wasm", "System Design", "Apache Arrow", "IndexedDB", "SQL", "TypeScript"]
-live_url: "https://schemabrief.ai.studio"
+live_url: "https://schemabrief.pages.dev"
 ---
 
 # Inside SchemaBrief: DuckDB-Wasm, Context Pruning, and Engineering a Real SQL Engine in the Browser
@@ -192,4 +192,4 @@ Refusing to add a backend database forced better decisions everywhere else:
 
 The result is a tool that respects user privacy by architecture—not just by a line in a privacy policy—while still feeling fast enough for daily data work.
 
-*Explore the live workbench at [schemabrief.ai.studio](https://schemabrief.ai.studio).*
+*Explore the live workbench at [schemabrief.pages.dev](https://schemabrief.pages.dev).*

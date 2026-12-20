@@ -3,7 +3,7 @@ title: "Building SchemaBrief: A 100% Browser-Local Data Workbench with DuckDB-Wa
 date: "2026-12-06"
 summary: "Why I built a zero-backend data cleaning, diffing, VLOOKUP/join, dashboard, and SQL workbench that runs entirely inside your browser tab—and the data-integrity traps I had to solve along the way."
 tags: ["DuckDB-Wasm", "Local-First", "TypeScript", "React", "Data Engineering"]
-live_url: "https://schemabrief.ai.studio"
+live_url: "https://schemabrief.pages.dev"
 ---
 
 # Building SchemaBrief: A 100% Browser-Local Data Workbench with DuckDB-Wasm
@@ -12,7 +12,7 @@ If you work with spreadsheets, CSV exports, or SQL schemas, you probably know th
 
 Someone sends you a messy Excel export or two CSVs that "don't quite match." You don't want to spin up Postgres or write a throwaway Python notebook just to check what changed. You open Excel, wait for it to stop choking, accidentally overwrite a cell, or run a `VLOOKUP` that quietly duplicates rows because the lookup column wasn't unique. And you definitely can't upload company financial or customer data to some random online converter or AI chat window.
 
-That gap—too big and risky for quick spreadsheet hacks, too small to justify setting up a whole database stack—is why I built **[SchemaBrief](https://schemabrief.ai.studio)**.
+That gap—too big and risky for quick spreadsheet hacks, too small to justify setting up a whole database stack—is why I built **[SchemaBrief](https://schemabrief.pages.dev)**.
 
 SchemaBrief is a **100% browser-local data workbench**. You drop in CSVs, multi-sheet Excel files, or SQL `CREATE TABLE` schemas, and everything—parsing, profiling, cleaning, diffing, `VLOOKUP`/joins, charts, and SQL queries—runs inside your browser tab using **DuckDB-Wasm**. Zero file uploads, zero backend database, zero login wall.
 
@@ -183,4 +183,4 @@ Building an entire analytics workbench inside the browser forced cleaner enginee
 
 Modern browser APIs—**WebAssembly, Web Workers, Apache Arrow, and IndexedDB**—have reached a point where serious data engineering tools don't need a server just to be fast, safe, and pleasant to use.
 
-*Try it live at [schemabrief.ai.studio](https://schemabrief.ai.studio).*
+*Try it live at [schemabrief.pages.dev](https://schemabrief.pages.dev).*

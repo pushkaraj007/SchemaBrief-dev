@@ -1,7 +1,7 @@
 ---
 title: "SchemaBrief"
 tagline: "100% Browser-Local Data Workbench & SQL Studio (DuckDB-Wasm)"
-live_url: "https://schemabrief.ai.studio"
+live_url: "https://schemabrief.pages.dev"
 stack: ["React 19", "TypeScript", "DuckDB-Wasm", "Apache Arrow", "IndexedDB", "React Flow", "Recharts", "SheetJS", "Tailwind CSS", "Vitest"]
 status: "Production"
 ---
@@ -10,7 +10,7 @@ status: "Production"
 
 > Inspect, clean, diff, merge (`VLOOKUP`/`XLOOKUP`), chart, and query CSVs, multi-sheet Excel files, and SQL schemas entirely inside a browser tab—zero uploads, zero backend database, zero login wall.
 
-**Live:** [schemabrief.ai.studio](https://schemabrief.ai.studio)
+**Live:** [schemabrief.pages.dev](https://schemabrief.pages.dev)
 
 ---
 

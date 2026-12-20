@@ -3,7 +3,7 @@
 **Private, browser-local data workbench and SQL studio powered by DuckDB-Wasm.**
 
 Status: **`v0.1.0` (Pre-1.0, active open-source development)**  
-Live app: [schemabrief.pages.dev](https://schemabrief.pages.dev/) · Author: [Pushkaraj Chaudhari](https://pushkaraj-writes.ai.studio/) · License: [MIT](./LICENSE)
+Live app: [schemabrief.pages.dev](https://schemabrief.pages.dev/) · Author: [Pushkaraj Chaudhari](https://pushkaraj.pages.dev/) · License: [MIT](./LICENSE)
 
 SchemaBrief lets you drop CSV, TSV, Excel (`.xlsx`/`.xls`), Parquet, DuckDB, SQLite, or SQL DDL files straight into your browser to profile columns, clean values with reversible audit trails, compare diffs, merge tables without VLOOKUP bugs, build interactive charts, and run DuckDB SQL—without uploading your files to any server.
 

@@ -28,6 +28,6 @@ Privacy Guarantee: Zero row data leaves the user browser. Processing executes lo
 ## Extended Documentation
 - [Full Technical Reference](https://schemabrief.pages.dev/llms-full.txt)
 - [XML Sitemap](https://schemabrief.pages.dev/sitemap.xml)
-- [Creator Portfolio — Pushkaraj Chaudhari](https://pushkaraj-writes.ai.studio/)
-- [Building SchemaBrief: A 100% Browser-Local Data Workbench with DuckDB-Wasm](https://pushkaraj-writes.ai.studio/writing/building-schemabrief-a-100-browser-local-data-workbench-with-duckdb-wasm)
-- [Inside SchemaBrief: DuckDB-Wasm, Context Pruning & In-Browser SQL Architecture](https://pushkaraj-writes.ai.studio/writing/inside-schemabrief-duckdb-wasm-context-pruning-and-engineering-a-real-sql-engine-in-the-browser)
+- [Creator Portfolio — Pushkaraj Chaudhari](https://pushkaraj.pages.dev/)
+- [Building SchemaBrief: A 100% Browser-Local Data Workbench with DuckDB-Wasm](https://pushkaraj.pages.dev/writing/building-schemabrief-a-100-browser-local-data-workbench-with-duckdb-wasm)
+- [Inside SchemaBrief: DuckDB-Wasm, Context Pruning & In-Browser SQL Architecture](https://pushkaraj.pages.dev/writing/inside-schemabrief-duckdb-wasm-context-pruning-and-engineering-a-real-sql-engine-in-the-browser)

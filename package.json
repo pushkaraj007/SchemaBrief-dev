@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "Private, 100% browser-local data workbench and DuckDB-Wasm SQL studio.",
   "license": "MIT",
-  "author": "Pushkaraj Chaudhari (https://pushkaraj-writes.ai.studio/)",
+  "author": "Pushkaraj Chaudhari (https://pushkaraj.pages.dev/)",
   "homepage": "https://schemabrief.pages.dev/",
   "repository": {
     "type": "git",

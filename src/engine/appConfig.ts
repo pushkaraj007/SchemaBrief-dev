@@ -19,19 +19,19 @@ export const APP_CONFIG = {
   changelogUrl: 'https://github.com/pushkaraj007/schemabrief/blob/main/CHANGELOG.md',
   creator: {
     name: 'Pushkaraj Chaudhari',
-    portfolioUrl: 'https://pushkaraj-writes.ai.studio/',
+    portfolioUrl: 'https://pushkaraj.pages.dev/',
     githubUrl: 'https://github.com/pushkaraj007',
     linkedinUrl: 'https://www.linkedin.com/in/pushkaraj-chaudhari',
   },
   writeUps: [
     {
       title: 'Why SchemaBrief runs 100% locally in DuckDB-Wasm',
-      url: 'https://pushkaraj-writes.ai.studio/writing/building-schemabrief-a-100-browser-local-data-workbench-with-duckdb-wasm',
+      url: 'https://pushkaraj.pages.dev/writing/building-schemabrief-a-100-browser-local-data-workbench-with-duckdb-wasm',
       summary: 'Architecture rationale, local-first trade-offs, and browser WebAssembly execution model.',
     },
     {
       title: 'Engineering deep dive: engine, safety & context pruning',
-      url: 'https://pushkaraj-writes.ai.studio/writing/inside-schemabrief-duckdb-wasm-context-pruning-and-engineering-a-real-sql-engine-in-the-browser',
+      url: 'https://pushkaraj.pages.dev/writing/inside-schemabrief-duckdb-wasm-context-pruning-and-engineering-a-real-sql-engine-in-the-browser',
       summary: 'Deep dive into DuckDB-Wasm execution, duplicate-trap detection, and reproducible step auditing.',
     },
   ],

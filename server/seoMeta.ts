@@ -1,15 +1,15 @@
 export const BRAND_NAME = 'SchemaBrief';
 export const PRIMARY_PUBLIC_ORIGIN = 'https://schemabrief.pages.dev';
 export const CREATOR_NAME = 'Pushkaraj Chaudhari';
-export const CREATOR_URL = 'https://pushkaraj-writes.ai.studio/';
+export const CREATOR_URL = 'https://pushkaraj.pages.dev/';
 export const CREATOR_ARTICLES: ReadonlyArray<{ title: string; url: string }> = [
   {
     title: 'Building SchemaBrief: A 100% Browser-Local Data Workbench with DuckDB-Wasm',
-    url: 'https://pushkaraj-writes.ai.studio/writing/building-schemabrief-a-100-browser-local-data-workbench-with-duckdb-wasm',
+    url: 'https://pushkaraj.pages.dev/writing/building-schemabrief-a-100-browser-local-data-workbench-with-duckdb-wasm',
   },
   {
     title: 'Inside SchemaBrief: DuckDB-Wasm, Context Pruning & In-Browser SQL Architecture',
-    url: 'https://pushkaraj-writes.ai.studio/writing/inside-schemabrief-duckdb-wasm-context-pruning-and-engineering-a-real-sql-engine-in-the-browser',
+    url: 'https://pushkaraj.pages.dev/writing/inside-schemabrief-duckdb-wasm-context-pruning-and-engineering-a-real-sql-engine-in-the-browser',
   },
 ];
 export const DEFAULT_GOOGLE_SITE_VERIFICATION = 'ohbQYhGt_6k80gTKkxb_7GI4sLrIylqDg7_oeadQHf8';
