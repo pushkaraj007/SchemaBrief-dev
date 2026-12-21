@@ -1,3 +1,5 @@
+import crypto from 'node:crypto';
+
 export const BRAND_NAME = 'SchemaBrief';
 export const PRIMARY_PUBLIC_ORIGIN = 'https://schemabrief.pages.dev';
 export const CREATOR_NAME = 'Pushkaraj Chaudhari';
@@ -744,6 +746,8 @@ export function buildSeoHeadMarkup(
   const canonicalUrl = `${safeOrigin}${spec.path === '/' ? '/' : spec.path}`;
   const ogImageUrl = `${safeOrigin}/og-card.png`;
   const llmsUrl = `${safeOrigin}/llms.txt`;
+  const aiCatalogUrl = `${safeOrigin}/.well-known/ai-catalog.json`;
+  const sitemapUrl = `${safeOrigin}/sitemap.xml`;
   const safeTitle = escapeHtmlAttr(spec.title);
   const safeDesc = escapeHtmlAttr(spec.description);
   const safeKeywords = escapeHtmlAttr(spec.keywords);
@@ -764,6 +768,8 @@ export function buildSeoHeadMarkup(
     `<link rel="alternate" hreflang="en" href="${escapeHtmlAttr(canonicalUrl)}" />`,
     `<link rel="alternate" hreflang="x-default" href="${escapeHtmlAttr(canonicalUrl)}" />`,
     `<link rel="alternate" type="text/plain" title="SchemaBrief LLM Summary" href="${escapeHtmlAttr(llmsUrl)}" />`,
+    `<link rel="sitemap" type="application/xml" title="Sitemap" href="${escapeHtmlAttr(sitemapUrl)}" />`,
+    `<link rel="ai-catalog" type="application/json" href="${escapeHtmlAttr(aiCatalogUrl)}" />`,
     ...(safeVerification
       ? [`<meta name="google-site-verification" content="${escapeHtmlAttr(safeVerification)}" />`]
       : []),
@@ -1007,6 +1013,57 @@ export function buildLlmsFullTxt(origin: string): string {
     '',
     ...sections.flatMap((s) => [s, '']),
   ].join('\n');
+}
+
+export function getIndexNowKey(origin: string, explicitKey?: string): string {
+  const configured = (explicitKey || '').trim();
+  if (/^[a-zA-Z0-9-]{8,128}$/.test(configured)) {
+    return configured;
+  }
+  let host = 'schemabrief.pages.dev';
+  try {
+    host = new URL(origin).hostname.toLowerCase();
+  } catch {
+    // Keep default hostname
+  }
+  return crypto
+    .createHash('sha256')
+    .update(`indexnow:${host}`)
+    .digest('hex')
+    .slice(0, 32);
+}
+
+export function buildAiCatalogJson(origin: string): Record<string, unknown> {
+  const safeOrigin = origin.replace(/\/+$/, '');
+  return {
+    schemaVersion: '1.0',
+    name: BRAND_NAME,
+    description:
+      'Free, 100% browser-local data workbench and DuckDB-Wasm SQL studio. Profile, clean, diff, merge (VLOOKUP), visualize, and query CSV, Excel, Parquet, DuckDB, and SQLite files with zero uploads.',
+    url: `${safeOrigin}/`,
+    license: 'MIT',
+    pricing: 'Free ($0)',
+    privacy: 'Zero server uploads; all data stays inside browser DuckDB-Wasm & IndexedDB.',
+    author: {
+      name: CREATOR_NAME,
+      url: CREATOR_URL,
+    },
+    discovery: {
+      sitemap: `${safeOrigin}/sitemap.xml`,
+      llmsTxt: `${safeOrigin}/llms.txt`,
+      llmsFullTxt: `${safeOrigin}/llms-full.txt`,
+      securityTxt: `${safeOrigin}/.well-known/security.txt`,
+    },
+    tools: PUBLIC_SEO_ROUTES.map((r) => ({
+      name: r.label,
+      path: r.path,
+      url: `${safeOrigin}${r.path === '/' ? '/' : r.path}`,
+      title: r.title,
+      description: r.description,
+      category: r.applicationSubCategory,
+      features: r.features,
+    })),
+  };
 }
 
 export function buildSecurityTxt(origin: string): string {

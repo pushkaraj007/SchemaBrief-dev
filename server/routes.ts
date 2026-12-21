@@ -6,11 +6,13 @@ import { ROOT_DIR } from './config.ts';
 import { createApiRateLimiter, sendCompressedText } from './middleware.ts';
 import {
   LEGACY_REDIRECT_MAP,
+  buildAiCatalogJson,
   buildLlmsFullTxt,
   buildLlmsTxt,
   buildRobotsTxt,
   buildSecurityTxt,
   buildSitemapXml,
+  getIndexNowKey,
   isKnownPublicRoute,
   normalizePathname,
   resolveCanonicalOrigin,
@@ -116,6 +118,25 @@ export function registerCoreRoutes(app: express.Express, config: ServerConfig): 
       'text/plain; charset=utf-8',
       'public, max-age=86400',
     );
+  });
+
+  app.get('/.well-known/ai-catalog.json', (req, res) => {
+    const origin = resolveRequestOrigin(req, config);
+    sendCompressedText(
+      req,
+      res,
+      JSON.stringify(buildAiCatalogJson(origin), null, 2),
+      'application/json; charset=utf-8',
+      'public, max-age=3600',
+      { 'X-Robots-Tag': 'index, follow' },
+    );
+  });
+
+  app.get('/:keyFile([a-f0-9]{32}\\.txt)', (req, res, next) => {
+    const origin = resolveRequestOrigin(req, config);
+    const expected = getIndexNowKey(origin, process.env.INDEXNOW_KEY);
+    if (req.params.keyFile !== `${expected}.txt`) return next();
+    sendCompressedText(req, res, expected, 'text/plain; charset=utf-8', 'public, max-age=3600');
   });
 
   app.get('/manifest.webmanifest', async (req, res, next) => {

@@ -475,6 +475,55 @@ export function WelcomeLanding({
         </div>
       </section>
 
+      {/* Route-Specific Tool Guide & Capabilities (visible on tool landing routes to match HowTo JSON-LD) */}
+      {routeSeo.path !== '/' && routeSeo.howToSteps && routeSeo.howToSteps.length > 0 && (
+        <section
+          aria-labelledby="route-howto-heading"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 pt-10 border-t border-[var(--border)]"
+        >
+          <div className="lg:col-span-5 space-y-3">
+            <h2
+              id="route-howto-heading"
+              className="text-[20px] sm:text-[24px] font-bold tracking-[-0.02em] text-[var(--fg)] text-balance"
+            >
+              How {routeSeo.label} works locally
+            </h2>
+            <p className="text-[13.5px] text-[var(--muted)] leading-relaxed">
+              Every step runs client-side inside DuckDB-Wasm—no server uploads, sign-up, or manual
+              setup required.
+            </p>
+            <ul className="pt-2 space-y-2 text-[13px] text-[var(--fg)]">
+              {routeSeo.features.map((feat) => (
+                <li key={feat} className="flex items-start gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0"
+                  />
+                  <span>{feat}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <ol className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {routeSeo.howToSteps.map((step, idx) => (
+              <li
+                key={step.name}
+                className="border border-[var(--border)] bg-[var(--surface)] rounded-xl p-4 flex flex-col gap-2"
+              >
+                <span className="font-mono text-[12px] font-semibold text-[var(--accent-text)] tabular-nums">
+                  0{idx + 1}.
+                </span>
+                <h3 className="text-[14.5px] font-semibold text-[var(--fg)] leading-snug">
+                  {step.name}
+                </h3>
+                <p className="text-[13px] text-[var(--muted)] leading-relaxed">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
       {/* Section 2: Real-World Workflows (Mechanism -> Outcome) */}
       <section className="space-y-6 pt-10 border-t border-[var(--border)]">
         <div className="max-w-2xl space-y-1.5">
@@ -600,8 +649,12 @@ export function WelcomeLanding({
         </div>
 
         <div className="lg:col-span-8 divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">
-          {FAQ_ITEMS.map((item) => (
-            <details key={item.question} className="group py-4">
+          {[...(routeSeo.faqItems || []), ...FAQ_ITEMS].map((item, idx) => (
+            <details
+              key={item.question}
+              open={routeSeo.path !== '/' && idx < (routeSeo.faqItems?.length ?? 0)}
+              className="group py-4"
+            >
               <summary className="cursor-pointer list-none flex items-center justify-between gap-4 text-[14.5px] font-semibold text-[var(--fg)] hover:text-[var(--accent-text)] transition-colors [&::-webkit-details-marker]:hidden">
                 <span>{item.question}</span>
                 <ChevronDown className="faq-chevron w-4 h-4 text-[var(--muted)] shrink-0" />

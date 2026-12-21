@@ -6,14 +6,17 @@ import {
   LEGACY_REDIRECT_MAP,
   PRIMARY_PUBLIC_ORIGIN,
   PUBLIC_SEO_ROUTES,
+  buildAiCatalogJson,
   buildLlmsFullTxt,
   buildLlmsTxt,
   buildRobotsTxt,
   buildSecurityTxt,
   buildSitemapXml,
+  getIndexNowKey,
   injectRouteSeoMeta,
   resolveCanonicalOrigin,
 } from '../server/seoMeta.ts';
+import { CLIENT_SEO_ROUTES } from '../src/seo/clientRouteSeo.ts';
 import { parseSchemaInput } from '../src/engine/ddlParser.ts';
 import { analyzeSchema } from '../src/engine/schemaAnalyzer.ts';
 import { parseSmartCsvText } from '../src/engine/smartTabularParser.ts';
@@ -196,6 +199,12 @@ describe('SchemaBrief Production Audits, Security & Benchmarks', () => {
       expect(rendered).toContain(
         `<link rel="alternate" type="text/plain" title="SchemaBrief LLM Summary" href="${origin}/llms.txt" />`,
       );
+      expect(rendered).toContain(
+        `<link rel="sitemap" type="application/xml" title="Sitemap" href="${origin}/sitemap.xml" />`,
+      );
+      expect(rendered).toContain(
+        `<link rel="ai-catalog" type="application/json" href="${origin}/.well-known/ai-catalog.json" />`,
+      );
       expect(rendered).toContain('max-image-preview:large');
       expect(rendered).toContain(`<meta name="google-site-verification" content="test-gsc-token" />`);
       expect(rendered).toContain(`property="og:site_name" content="SchemaBrief"`);
@@ -271,8 +280,18 @@ describe('SchemaBrief Production Audits, Security & Benchmarks', () => {
       expect(llmsFull).toContain(url);
     }
 
-    // security.txt & manifest.webmanifest are valid
+    // security.txt, ai-catalog.json, IndexNow key, and manifest.webmanifest are valid
     expect(buildSecurityTxt(origin)).toContain(`Canonical: ${origin}/.well-known/security.txt`);
+    const aiCatalog = buildAiCatalogJson(origin) as { tools: Array<{ url: string }> };
+    expect(aiCatalog.tools.length).toBe(PUBLIC_SEO_ROUTES.length);
+    expect(getIndexNowKey(origin)).toMatch(/^[a-f0-9]{32}$/);
+    expect(CLIENT_SEO_ROUTES.length).toBe(PUBLIC_SEO_ROUTES.length);
+    for (const r of CLIENT_SEO_ROUTES) {
+      if (r.path !== '/') {
+        expect(r.howToSteps?.length, `Client HowTo steps for ${r.path}`).toBeGreaterThanOrEqual(3);
+        expect(r.faqItems?.length, `Client FAQs for ${r.path}`).toBeGreaterThanOrEqual(1);
+      }
+    }
     const manifest = JSON.parse(
       fs.readFileSync(path.resolve('public/manifest.webmanifest'), 'utf-8'),
     ) as { name: string; shortcuts: Array<{ url: string }> };

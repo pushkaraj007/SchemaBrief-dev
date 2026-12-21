@@ -4,11 +4,13 @@ import {
   DEFAULT_GOOGLE_SITE_VERIFICATION,
   PRIMARY_PUBLIC_ORIGIN,
   PUBLIC_SEO_ROUTES,
+  buildAiCatalogJson,
   buildLlmsFullTxt,
   buildLlmsTxt,
   buildRobotsTxt,
   buildSecurityTxt,
   buildSitemapXml,
+  getIndexNowKey,
   injectRouteSeoMeta,
 } from '../server/seoMeta.ts';
 
@@ -54,9 +56,18 @@ async function prerender(): Promise<void> {
     buildSecurityTxt(origin),
     'utf-8',
   );
+  await fs.writeFile(
+    path.join(DIST_DIR, '.well-known', 'ai-catalog.json'),
+    JSON.stringify(buildAiCatalogJson(origin), null, 2),
+    'utf-8',
+  );
+
+  // 4. Emit deterministic IndexNow verification key file for Bing / DuckDuckGo / Copilot
+  const indexNowKey = getIndexNowKey(origin, process.env.INDEXNOW_KEY);
+  await fs.writeFile(path.join(DIST_DIR, `${indexNowKey}.txt`), indexNowKey, 'utf-8');
 
   console.log(
-    `[prerender] Generated ${PUBLIC_SEO_ROUTES.length} SEO routes, 404.html, robots.txt, sitemap.xml, llms.txt, and security.txt for ${origin}`,
+    `[prerender] Generated ${PUBLIC_SEO_ROUTES.length} SEO routes, 404.html, robots.txt, sitemap.xml, llms.txt, ai-catalog.json, security.txt, and ${indexNowKey}.txt for ${origin}`,
   );
 }
 
