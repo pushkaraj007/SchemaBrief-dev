@@ -63,7 +63,7 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for commit and PR conventions.
 
 ## Support & Links
 
-- Bug reports & feature requests: [GitHub Issues](https://github.com/pushkaraj007/schemabrief/issues)
+- Bug reports & feature requests: [GitHub Issues](https://github.com/pushkaraj007/SchemaBrief-dev/issues)
 - Security vulnerabilities: [SECURITY.md](./SECURITY.md)
 - Release history: [CHANGELOG.md](./CHANGELOG.md)
 - Engineering write-ups: [`docs/`](./docs/)

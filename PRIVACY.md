@@ -24,4 +24,4 @@ If you voluntarily configure your own API key in Settings, it stays inside brows
 
 ## 4. Questions or Verification
 
-Because SchemaBrief is open source under the MIT License, you can inspect the full codebase and network activity directly at [github.com/pushkaraj007/schemabrief](https://github.com/pushkaraj007/schemabrief) or open an issue for questions.
+Because SchemaBrief is open source under the MIT License, you can inspect the full codebase and network activity directly at [github.com/pushkaraj007/SchemaBrief-dev](https://github.com/pushkaraj007/SchemaBrief-dev) or open an issue for questions.

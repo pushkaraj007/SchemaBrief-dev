@@ -4,7 +4,7 @@
 
 If you discover a security or privacy vulnerability in SchemaBrief, please report it responsibly through **GitHub Security Advisories**:
 
-- [Open a private security advisory](https://github.com/pushkaraj007/schemabrief/security/advisories/new)
+- [Open a private security advisory](https://github.com/pushkaraj007/SchemaBrief-dev/security/advisories/new)
 
 Please do not open a public issue containing exploit details for unpatched vulnerabilities.
 

@@ -17,6 +17,7 @@ import {
   Trash2,
 } from 'lucide-react';
 
+import { APP_CONFIG } from '../../engine/appConfig.ts';
 import { resolveClientRouteSeo } from '../../seo/clientRouteSeo.ts';
 
 export type StudioTab = 'welcome' | 'explore' | 'visuals' | 'diff' | 'mix' | 'query';
@@ -646,6 +647,42 @@ export function WelcomeLanding({
             SchemaBrief runs a real columnar SQL engine directly inside your browser tab via
             WebAssembly—so sensitive spreadsheets stay private while queries stay fast.
           </p>
+          <div className="pt-2 space-y-1.5 text-[12.5px] text-[var(--muted)]">
+            <div className="font-semibold text-[var(--fg)]">Architecture &amp; Source</div>
+            <ul className="space-y-1">
+              {APP_CONFIG.writeUps.map((post) => (
+                <li key={post.url}>
+                  <a
+                    href={post.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[var(--accent-text)] hover:underline"
+                  >
+                    {post.title}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a
+                  href={APP_CONFIG.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--accent-text)] hover:underline"
+                >
+                  Source Code on GitHub (SchemaBrief-dev)
+                </a>
+                <span aria-hidden="true"> · </span>
+                <a
+                  href={APP_CONFIG.creator.portfolioUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--accent-text)] hover:underline"
+                >
+                  {APP_CONFIG.creator.name}
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
 
         <div className="lg:col-span-8 divide-y divide-[var(--border)] border-t border-b border-[var(--border)]">

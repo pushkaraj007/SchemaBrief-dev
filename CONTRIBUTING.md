@@ -9,7 +9,7 @@ Thank you for helping make SchemaBrief better.
 
 1. Fork and clone the repository:
    ```bash
-   git clone https://github.com/pushkaraj007/schemabrief.git
+   git clone https://github.com/pushkaraj007/SchemaBrief-dev.git
    cd schemabrief
    git checkout develop
    npm install

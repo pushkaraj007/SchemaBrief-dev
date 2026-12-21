@@ -1,7 +1,7 @@
 Canonical: https://schemabrief.pages.dev/.well-known/security.txt
-Contact: https://github.com/pushkaraj007/schemabrief/security/advisories/new
-Contact: https://github.com/pushkaraj007/schemabrief/issues
-Policy: https://github.com/pushkaraj007/schemabrief/blob/main/SECURITY.md
-Source: https://github.com/pushkaraj007/schemabrief
+Contact: https://github.com/pushkaraj007/SchemaBrief-dev/security/advisories/new
+Contact: https://github.com/pushkaraj007/SchemaBrief-dev/issues
+Policy: https://github.com/pushkaraj007/SchemaBrief-dev/blob/main/SECURITY.md
+Source: https://github.com/pushkaraj007/SchemaBrief-dev
 Preferred-Languages: en
 Expires: 2027-12-19T20:00:11.265Z

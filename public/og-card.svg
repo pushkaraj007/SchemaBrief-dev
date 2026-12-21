@@ -27,7 +27,7 @@
   <text x="116" y="476" font-family="Plus Jakarta Sans, sans-serif" font-size="17" fill="#9CA39E">100% browser-local WebAssembly</text>
 
   <text x="456" y="446" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="600" fill="#F2F4F3">MIT OPEN SOURCE</text>
-  <text x="456" y="476" font-family="Plus Jakarta Sans, sans-serif" font-size="17" fill="#9CA39E">github.com/pushkaraj007/schemabrief</text>
+  <text x="456" y="476" font-family="Plus Jakarta Sans, sans-serif" font-size="17" fill="#9CA39E">github.com/pushkaraj007/SchemaBrief-dev</text>
 
   <text x="846" y="446" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="600" fill="#F2F4F3">DUCKDB-WASM</text>
   <text x="846" y="476" font-family="Plus Jakarta Sans, sans-serif" font-size="17" fill="#9CA39E">CSV, Excel, Parquet, SQLite</text>

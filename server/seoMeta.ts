@@ -1071,10 +1071,10 @@ export function buildSecurityTxt(origin: string): string {
   const expires = new Date(Date.now() + 365 * 86_400_000).toISOString();
   return [
     `Canonical: ${safeOrigin}/.well-known/security.txt`,
-    'Contact: https://github.com/pushkaraj007/schemabrief/security/advisories/new',
-    'Contact: https://github.com/pushkaraj007/schemabrief/issues',
-    'Policy: https://github.com/pushkaraj007/schemabrief/blob/main/SECURITY.md',
-    'Source: https://github.com/pushkaraj007/schemabrief',
+    'Contact: https://github.com/pushkaraj007/SchemaBrief-dev/security/advisories/new',
+    'Contact: https://github.com/pushkaraj007/SchemaBrief-dev/issues',
+    'Policy: https://github.com/pushkaraj007/SchemaBrief-dev/blob/main/SECURITY.md',
+    'Source: https://github.com/pushkaraj007/SchemaBrief-dev',
     'Preferred-Languages: en',
     `Expires: ${expires}`,
     '',
