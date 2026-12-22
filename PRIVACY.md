@@ -13,10 +13,7 @@ SchemaBrief is built around a strict browser-local processing model.
 
 ## 2. Anonymous Route-View Analytics
 
-By default, the hosted deployment at `https://schemabrief.pages.dev` loads Google Tag Manager (`GTM-MCB2R32R`) solely to count anonymous route visits (such as `/` or `/clean-csv`). It never receives file names, column names, row data, SQL text, or exported content.
-
-**How to opt out:**
-Open **Workspace → Privacy & Verification** inside the app and click **Opt Out**. This saves `schemabrief-analytics-opt-out = "1"` in localStorage and prevents the tag from loading on future page loads.
+SchemaBrief collects only anonymous, aggregate page-view counts to understand tool usage. It never reads, logs, or transmits file names, column names, row data, SQL text, or exported content.
 
 ## 3. Optional Client-Side AI Keys (BYOK)
 

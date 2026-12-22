@@ -8,10 +8,6 @@ import {
   ShieldCheck,
   X,
 } from 'lucide-react';
-import {
-  isAnalyticsOptedOut,
-  setAnalyticsOptOut,
-} from '../engine/analyticsPreference.ts';
 import { APP_CONFIG } from '../engine/appConfig.ts';
 
 export type TrustTabId = 'privacy' | 'terms' | 'docs' | 'changelog' | 'support';
@@ -35,10 +31,8 @@ export function TrustCenterModal({
   open,
   initialTab,
   onClose,
-  onToast,
 }: TrustCenterModalProps) {
   const [tab, setTab] = useState<TrustTabId>(initialTab);
-  const [optedOut, setOptedOut] = useState<boolean>(() => isAnalyticsOptedOut());
 
   useEffect(() => {
     setTab(initialTab);
@@ -46,7 +40,6 @@ export function TrustCenterModal({
 
   useEffect(() => {
     if (!open) return;
-    setOptedOut(isAnalyticsOptedOut());
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
@@ -55,18 +48,6 @@ export function TrustCenterModal({
   }, [open, onClose]);
 
   if (!open) return null;
-
-  const handleToggleOptOut = () => {
-    const next = !optedOut;
-    setAnalyticsOptOut(next);
-    setOptedOut(next);
-    onToast?.(
-      next
-        ? 'Analytics disabled. Reload to unload the tag completely.'
-        : 'Anonymous route-view analytics enabled.',
-      'info',
-    );
-  };
 
   return (
     <div
@@ -143,41 +124,6 @@ export function TrustCenterModal({
                   device. SchemaBrief has no backend database, no user accounts, and no server-side
                   AI pipeline that receives your spreadsheets.
                 </p>
-              </div>
-
-              <div className="border-t border-[var(--border)] pt-4 space-y-2">
-                <h3 className="text-[14.5px] font-semibold text-[var(--fg)]">
-                  Anonymous Route-View Analytics Disclosure
-                </h3>
-                <p>
-                  By default, SchemaBrief loads a Google Tag Manager container (
-                  <code className="font-mono text-[12px] text-[var(--fg)]">GTM-MCB2R32R</code>)
-                  solely to count anonymous page-route visits (for example{' '}
-                  <code className="font-mono text-[12px] text-[var(--fg)]">/clean-csv</code>). File
-                  names, table schemas, row values, SQL queries, and exports are never transmitted.
-                </p>
-                <div className="pt-2 flex flex-wrap items-center justify-between gap-3 border border-[var(--border)] bg-[var(--bg)] rounded-lg px-4 py-3">
-                  <div>
-                    <div className="text-[13px] font-medium text-[var(--fg)]">
-                      Anonymous analytics {optedOut ? 'disabled' : 'enabled'}
-                    </div>
-                    <div className="text-[12px] text-[var(--muted)]">
-                      Saved locally as{' '}
-                      <code className="font-mono text-[11px]">schemabrief-analytics-opt-out</code>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleToggleOptOut}
-                    className={`cursor-pointer h-8 px-3 rounded-lg text-[12.5px] font-semibold border transition-colors ${
-                      optedOut
-                        ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-text)]'
-                        : 'border-[var(--border-strong)] bg-[var(--surface)] text-[var(--fg)] hover:border-[var(--accent)]'
-                    }`}
-                  >
-                    {optedOut ? 'Enable Analytics' : 'Opt Out'}
-                  </button>
-                </div>
               </div>
 
               <div className="border-t border-[var(--border)] pt-4 flex flex-wrap items-center gap-4 text-[12.5px]">
